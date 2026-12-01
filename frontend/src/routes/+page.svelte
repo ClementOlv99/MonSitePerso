@@ -55,8 +55,8 @@
         grid-template-columns: 1fr 1fr;
         gap: 12px;
         margin-top: 40px;
-        margin-left: 40px;
-        margin-right: 40px;
+        margin-left: 150px;
+        margin-right: 150px;
     }
 
     .box {
