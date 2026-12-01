@@ -1,8 +1,4 @@
 A faire :
 - Faire l'onglet mes recherches
-- Faire l'onglet recommendations 
-- Rendre la page calendrier beaucoup plus jolie (comme PCM25)
-- Implémenter le MTGDle dans le site
+- Ajouter normalize des caractères bizarres dans calendrier
 
-
-- set up le serveur pour qu'il soit accessible publiquement (Cloudflare tunnel)
