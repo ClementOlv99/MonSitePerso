@@ -4,3 +4,5 @@ A faire :
 - secret game
 - Meta tags (description, Open Graph) pour que les liens partagés (Discord, LinkedIn…) affichent un aperçu propre.
 - CV en pdf téléchargeable
+- petit paragraphe au début de mon CV
+- faire que la barre jaune ne se display dans le calendrier que si c'est la fin de la course (pas la fin visible de la course)
