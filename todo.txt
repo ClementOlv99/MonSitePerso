@@ -1,3 +1,6 @@
 A faire :
 - Faire l'onglet mes recherches
 - webhook qui reboot le serveur a chaque push sur main (du coup arrêter de supprimer last_scrape)
+- secret game
+- Meta tags (description, Open Graph) pour que les liens partagés (Discord, LinkedIn…) affichent un aperçu propre.
+- CV en pdf téléchargeable
