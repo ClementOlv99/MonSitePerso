@@ -21,6 +21,9 @@ public class RiderEntity implements Serializable {
 
     @Column(nullable = false)
     private String nom;
+    
+    @Column(name = "search_name")
+    private String searchName;
 
     @Column(nullable = false)
     private String country;
@@ -73,5 +76,12 @@ public class RiderEntity implements Serializable {
 
     public void setCountry(String country) {
         this.country = country;
+    }
+
+
+    @PrePersist
+    @PreUpdate
+    private void computeSearchName() {
+        this.searchName = TextNormalizer.normalize(prenom + " " + nom);
     }
 }

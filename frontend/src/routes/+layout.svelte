@@ -1,5 +1,4 @@
 <script>
-	import qmark from '#lib/assets/qmark.png';
   import '../app.css';
 	let { children } = $props();
   import '@fontsource-variable/asap';
@@ -8,9 +7,6 @@
   import '@fontsource/lato/700.css'; // 700 (Bold)
 </script>
 
-<svelte:head>
-	<link rel="icon" href={qmark} />
-</svelte:head>
 
 <header class="top-bar">
   <a href="/" class="logo">Accueil</a>
@@ -32,7 +28,7 @@
 <footer class="bottom-bar">
   <p>© {new Date().getFullYear()} Louis-Clément Olivier</p>
   <nav>
-    <a href="https://github.com/ClementOlv99/MonSitePerso" target="_blank" rel="noopener noreferrer">Site entierement fait par moi</a>
+    <a href="https://github.com/ClementOlv99/MonSitePerso" target="_blank" rel="noopener noreferrer">Site entièrement fait par moi</a>
   </nav>
 </footer>
 

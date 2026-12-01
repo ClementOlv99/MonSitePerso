@@ -29,7 +29,12 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
 
 </script>
 
-<h1 class=bigtitle> Mes Recommendations : </h1>
+<svelte:head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'> 👑 </text></svg>" />
+    <title>Mes Recommandations </title>
+</svelte:head>
+
+<h1 class=bigtitle> Mes Recommandations : </h1>
 
 <h1> Mangas </h1>
 
@@ -45,9 +50,9 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
     <h2> Haikyuu </h2>
 
     <h3> 
-        Simplement le meilleur mangas de tout les temps. Je pourrais en parler des heures mais par envie d'être concis je vous implorerez simplement 
-        de le lire. C'est une des meilleures représentation de compétition sportive que j'ai jamais vue, et c'est une histoire incroyablement prenante
-        a propos du volleyball.
+        Simplement le meilleur manga de tous les temps. Je pourrais en parler des heures mais par souci de concision, je vous implorerai simplement 
+        de le lire. C'est une des meilleures représentations de compétition sportive que j'aie jamais vues, et c'est une histoire incroyablement prenante
+        à propos du volleyball.
     </h3>
 
     <h4> 10/10 </h4>
@@ -143,9 +148,9 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
     <h2> Anohana </h2>
 
     <h3> 
-        Une oeuvre a propos du deuil et du pardon, qui honnêtement, a changé la perception que le moi de 13 ans avait de la vie.
-        J'ai toujours un reflexe pavlovien sur l'ending et je pleure dès que je l'entend. Si je ne pouvais vous recommander qu'un seul Animé 
-        ça serait celui la.
+        Une œuvre à propos du deuil et du pardon, qui honnêtement, a changé la perception que le moi de 13 ans avait de la vie.
+        J'ai toujours un réflexe pavlovien sur l'ending et je pleure dès que je l'entends. Si je ne pouvais vous recommander qu'un seul animé 
+        ça serait celui-là.
          
     </h3>
 
@@ -253,8 +258,8 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
     <h2> Disco Elysium </h2>
 
     <h3> 
-        Un jeu ou vous jouez un détective amnésique qui essaye de résoudre une affaire de meurtre. je ne peut pas en dire plus mais vous devez jouer a
-        Disco Elysium. C'est un jeu absolument exceptionnel qui ne pourra sûrement jamais être répliqué
+        Un jeu où vous jouez un détective amnésique qui essaye de résoudre une affaire de meurtre. Je ne peux pas en dire plus, mais vous devez jouer à
+        Disco Elysium. C'est un jeu absolument exceptionnel qui ne pourra sûrement jamais être répliqué.
     </h3>
 
     <h4> 10/10 </h4>
@@ -293,9 +298,9 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
 <article class="box">
 
 
-    <img class=poster src={AC4} alt="Assassin's creed : Black Flag">
+    <img class=poster src={AC4} alt="Assassin's Creed : Black Flag">
 
-    <h2> Assassin's creed : Black Flag </h2>
+    <h2> Assassin's Creed : Black Flag </h2>
 
     <h4> 8.1/10 </h4>
 
@@ -447,7 +452,7 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
 }
 
 /* ---------- Tablette : 2 colonnes, la case principale prend toute la largeur ---------- */
-@media (max-width: 1000px) {
+@media (max-width: 1250px) {
     .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-auto-rows: minmax(300px, auto);   /* une case peut grandir si son texte est long */

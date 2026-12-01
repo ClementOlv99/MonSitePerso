@@ -202,6 +202,11 @@
 	
 </script>
 
+<svelte:head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚴</text></svg>" />
+    <title>Calendrier Cycliste</title>
+</svelte:head>
+
 <svelte:window onclick={() => (tip = null)} onscroll={() => (tip = null)} />
 {#if tip}
     <div class="tooltip" style="left: {tip.x}px; top: {tip.y}px">
@@ -229,7 +234,7 @@
 		oninput={onSearchInput} 
 		onkeydown={(e) => { if (e.key === 'Escape') suggestions = []; }} 
 		onblur={() => setTimeout(() => (suggestions = []), 150)} 
-		placeholder="Search a rider…"
+		placeholder="Rechercher un coureur…"
 		/>
 		{#if suggestions.length > 0}
 			<ul class="dropdown">

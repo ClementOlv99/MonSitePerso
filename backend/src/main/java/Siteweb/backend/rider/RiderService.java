@@ -21,7 +21,7 @@ public class RiderService {
             return List.of();
         } else {
             query = query.trim();
-            List<RiderEntity> riders = riderRepository.findTop10ByNomContainingIgnoreCaseOrPrenomContainingIgnoreCaseOrderByNomAsc(query, query);
+            List<RiderEntity> riders = riderRepository.findTop10BySearchNameContainingOrderByNomAsc(query);
             return riders.stream().map(r -> new RiderDTO(r.getId(), r.getRiderUrl(), r.getPrenom(), r.getNom(), r.getCountry())).toList();
         }
     }

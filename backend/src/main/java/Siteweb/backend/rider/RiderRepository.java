@@ -11,10 +11,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface RiderRepository extends JpaRepository<RiderEntity, Long> {
 
-    List<RiderEntity> findTop10ByNomContainingIgnoreCaseOrPrenomContainingIgnoreCaseOrderByNomAsc(
-        String lastNamePrefix,
-        String firstNamePrefix
-    );
+    List<RiderEntity> findTop10BySearchNameContainingOrderByNomAsc(String q);
 
     List<RiderEntity> findAllByRiderUrlIn(Collection<String> urls);
 

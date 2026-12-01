@@ -3,9 +3,9 @@
 </script>
 
 {#if page.status === 404}
-  <h1>404 Cette Page n'existe pas</h1>
+  <h1>404 : Cette page n'existe pas</h1>
 
-  <a href="/">Back to home</a>
+  <a href="/">Retour à l'accueil</a>
 
   <a href="/secret-game">Tu as trouvé mon jeu secret !</a>
 {:else}
