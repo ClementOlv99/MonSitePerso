@@ -354,7 +354,7 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
     }
 
     h1.bigtitle {
-        font-size:50px;
+        font-size: clamp(2rem, 8vw, 50px);
         margin-bottom:40px;
     }
 
@@ -444,5 +444,49 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
 
 .grid a:hover {
     color: #ffffff;
+}
+
+/* ---------- Tablette : 2 colonnes, la case principale prend toute la largeur ---------- */
+@media (max-width: 1000px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(300px, auto);   /* une case peut grandir si son texte est long */
+    }
+
+    /* On annule le placement à la main de la version ordinateur */
+    .grid a.main,
+    .grid a:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .grid a.main {
+        grid-column: 1 / -1;
+    }
+
+    /* La note suit le contenu au lieu d'être posée en bas par-dessus le texte */
+    .box {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .box h4 {
+        position: static;
+        margin-top: auto;
+        padding-top: 0.75rem;
+    }
+}
+
+/* ---------- Téléphone : une seule colonne ---------- */
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        padding: 0 1rem;
+    }
+
+    h1.crown {
+        font-size: 44px;
+    }
 }
 </style>

@@ -1,6 +1,7 @@
 <script>
 	
 	import { PUBLIC_API_URL } from '$app/env/public';
+	import { MediaQuery } from 'svelte/reactivity';
 
 	let query = $state('');
 	let suggestions = $state([]);
@@ -109,7 +110,11 @@
     	return new Date(day * DAY_MS).getUTCDay() === 1;   // 0 = Sunday, 1 = Monday…
     }
 
-    const DAYS = 49;          // width of the window, in days
+    // Same breakpoints as the CSS: 2 weeks on a phone, 4 on a tablet, 7 on a computer
+    const phone = new MediaQuery('max-width: 700px');
+    const tablet = new MediaQuery('max-width: 1100px');
+    let DAYS = $derived(phone.current ? 14 : tablet.current ? 28 : 49);   
+
     const MAIN_LANES = 3;     // number of lines in the top calendar
 
     // day number of the 1st of the month that contains `day`
@@ -176,7 +181,9 @@
     let tip = $state(null)
 
     function showTip(e,race){
-        tip = {race, x:e.clientX, y:e.clientY}
+        // keep the tooltip inside the screen (max-width 220px in the CSS + margins)
+        const x = Math.max(8, Math.min(e.clientX + 12, window.innerWidth - 236));
+        tip = {race, x, y: e.clientY + 12}
     }
 
 
@@ -195,8 +202,9 @@
 	
 </script>
 
+<svelte:window onclick={() => (tip = null)} onscroll={() => (tip = null)} />
 {#if tip}
-    <div class="tooltip" style="left: {tip.x + 12}px; top: {tip.y + 12}px">
+    <div class="tooltip" style="left: {tip.x}px; top: {tip.y}px">
         <strong>{tip.race.name}</strong>
         <div>{formatDates(tip.race)} ·  {categorytogt(tip.race.category)}</div>
     </div>
@@ -212,9 +220,9 @@
 			{/each}
 		</div>
         <div class="label">Calendrier : </div>
-        <button type="button" class="arrow" onclick={() => (start = prevMonday(start))}>‹</button>
+        <button type="button" class="arrow prev" onclick={() => (start = prevMonday(start))}>‹</button>
 	    {@render timeline(mainLayout, MAIN_LANES)}
-        <button type="button" class="arrow" onclick={() => (start = nextMonday(start))}>›</button>
+        <button type="button" class="arrow next" onclick={() => (start = nextMonday(start))}>›</button>
 	</div>
 	<div class="search">
 		<input bind:value={query} 
@@ -279,6 +287,7 @@
                     onmouseenter={(e) => showTip(e,p.race)}
                     onmousemove={(e) => showTip(e,p.race)}
                     onmouseleave={(e) => tip=null}
+					onclick={(e) => { e.stopPropagation(); showTip(e, p.race); }}
                     aria-hidden=true
 				>
 					<span class="flag">{flag(p.race.country)}</span>
@@ -367,12 +376,13 @@
 
 .tooltip {
     position:fixed;
-    background:#4B3B61;;
+    background:#4B3B61;
     padding:4px 8px;
     border : 1px solid #555;
     border-radius: 5px;
     box-shadow: 0 4px 12px #0008;
     z-index: 100;
+	max-width: 220px;
 }
 
 .arrow {
@@ -435,7 +445,8 @@
 
 .search input {
 	margin-top:30px;
-	width: 13.8%;
+	width: 300px;          /* same width as the label column */
+	max-width: 100%;
 	padding: 6px 10px;
 	box-sizing: border-box;
 }
@@ -455,7 +466,8 @@
 
 
 .search ul {
-	width: 13.8%;
+	width: 300px;          /* same width as the label column */
+	max-width: 100%;
 	position: absolute;
 	top: 100%;
 	left: 0;
@@ -511,15 +523,61 @@
 	font-weight: normal;
 }
 
-@media (max-width: 800px) {
-	.planning {
-		padding-inline: 1rem;
-		overflow-x: auto;
+
+
+/* ---------- Tablette : colonne des noms plus étroite (4 semaines affichées) ---------- */
+@media (max-width: 1100px) {
+	.row {
+		grid-template-columns: 200px 2rem 1fr 2rem;
 	}
 
+	.label {
+		font-size: 24px;
+	}
+
+	.search input,
+	.search ul {
+		width: 200px;
+	}
+}
+
+/* ---------- Téléphone : le nom passe au-dessus de sa frise ---------- */
+@media (max-width: 700px) {
+	.planning {
+		padding-inline: 1rem;
+	}
+
+	/* 3 colonnes : flèche | frise | flèche */
 	.row {
-		min-width: 800px;
-		grid-template-columns: 150px 2rem 1fr 2rem;
+		grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+	}
+
+	/* Le libellé prend toute la largeur, sur sa propre ligne */
+	.label {
+		grid-column: 1 / -1;
+		grid-row: 1;
+		font-size: 1.4rem;
+	}
+
+	.dates     { grid-column: 2; grid-row: 2; }
+	.timeline  { grid-column: 2; }
+	.row > .timeline { grid-row: 2; }        /* lignes des coureurs */
+	.row > .dates ~ .timeline { grid-row: 3; } /* frise principale, sous les dates */
+	.arrow.prev { grid-column: 1; grid-row: 3; }
+	.arrow.next { grid-column: 3; grid-row: 3; }
+
+	.rider-row .label {
+		margin-top: 0.75rem;
+		border-bottom: none;
+	}
+
+	.rider-name {
+		font-size: 1.1rem;
+	}
+
+	.search input,
+	.search ul {
+		width: 100%;
 	}
 }
 

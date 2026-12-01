@@ -68,11 +68,23 @@
 
     h1 {
         text-align:center;
-        font-size:50px;
+        font-size: clamp(2rem, 8vw, 50px);
         margin-top:40px;
         
     }
 
+        /* ---------- Téléphone ---------- */
+    @media (max-width: 700px) {
+        .grid {
+            grid-template-columns: 1fr;   /* une seule colonne */
+            margin-left: 1rem;
+            margin-right: 1rem;
+        }
+
+        h2, h3 {
+            padding-inline: 1rem;
+        }
+    }
 
 
 </style>

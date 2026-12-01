@@ -229,7 +229,7 @@
     }
 
     h1.bigtitle {
-        font-size:50px;
+        font-size: clamp(2rem, 8vw, 50px);
         margin-top:75px;
     }
 
@@ -239,14 +239,16 @@
     
     h2.subtitle {
         margin-top:75px;
-        margin-right: 100px;
-        margin-left:100px;
+        max-width: 800px;
+        margin-inline: auto;
+        padding-inline: 1rem;
     }
 
     h3.center {
         text-align: center;
-        margin-right:200px;
-        margin-left:200px;
+        max-width: 900px;
+        margin-inline: auto;
+        padding-inline: 1rem;
     }
 
     .grid {
@@ -306,5 +308,25 @@
         border-radius:10px;
         background: #4B3B61 ;
         position:relative
+    }
+
+        /* ---------- Téléphone ---------- */
+    @media (max-width: 700px) {
+        .grid,
+        .multigrid {
+            padding: 0 1rem;
+        }
+
+        /* Le logo ne flotte plus par-dessus le titre : il passe au-dessus */
+        .logo {
+            position: static;
+            display: block;
+            height: 60px;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            margin-top: 50px;
+        }
     }
 </style>

@@ -2,3 +2,18 @@
   --bg:#D6C2EB;
   --elements:#4B3B61;
 }
+
+/* width/height incluent padding et bordure : un bloc à width: 100% ne déborde plus */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Une image ne peut jamais être plus large que son conteneur */
+img, svg, video {
+  max-width: 100%;
+}
+
+/* Les mots trop longs (URL, "Recommendations"...) passent à la ligne au lieu de pousser la page */
+h1, h2, h3, h4, h5, h6, p, li, a, span {
+  overflow-wrap: break-word;
+}

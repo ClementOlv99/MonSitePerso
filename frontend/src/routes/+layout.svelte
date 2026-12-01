@@ -15,7 +15,7 @@
 <header class="top-bar">
   <a href="/" class="logo">Accueil</a>
 
-  <e class="Name"> Site de Louis-Clément Olivier </e>
+  <span class="Name"> Site de Louis-Clément Olivier </span>
   <nav>
     <a href="/contact">Contact</a>
   </nav>
@@ -88,6 +88,27 @@ main {
     nav {
     display: flex;
     gap: 1.5rem;
+  }
+
+    .Name {
+    text-align: center;
+  }
+
+  /* ---------- Téléphone ---------- */
+  @media (max-width: 700px) {
+    .top-bar {
+      padding: 0.75rem 1rem;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .bottom-bar {
+      flex-direction: column;   /* les deux textes l'un sous l'autre */
+      gap: 0.5rem;
+      padding: 1rem;
+      margin-top: 40px;
+      text-align: center;
+    }
   }
 
 

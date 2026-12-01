@@ -48,7 +48,7 @@
     .grid {
         margin-top: 50px;
         display:grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
         gap: 1rem
     }
 
@@ -70,7 +70,7 @@
 h1 {
     margin-top: 25px;
     text-align: center;
-    font-size:50px;
+    font-size: clamp(2rem, 8vw, 50px);
 }
 
 .card:hover {
@@ -100,4 +100,18 @@ h3 {
 	color: #ccc;
 	flex-grow: 1;
 }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 700px) {
+	.projets {
+		padding: 1rem;
+	}
+
+	.grid {
+		margin-top: 30px;
+	}
+}
+
+
+
 </style>
