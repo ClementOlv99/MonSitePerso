@@ -47,7 +47,7 @@
 	.projets {
 		max-width: 1100px;
 		margin: 0 auto;
-		padding: 2rem;
+		padding: 1rem;
 	}
 
     .grid {
