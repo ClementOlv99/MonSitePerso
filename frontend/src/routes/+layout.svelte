@@ -85,10 +85,13 @@
   </nav>
 
   <!-- Copie invisible des liens, sur une ligne, uniquement pour mesurer leur largeur -->
-  <div class="measure" aria-hidden="true" bind:clientWidth={linksWidth}>
-    {#each [...PAGES, { href: '/contact', label: 'Contact' }] as p (p.href)}
-      <span>{p.label}</span>
-    {/each}
+  <!-- Le conteneur la découpe : sinon, plus large que l'écran, elle rend la page scrollable horizontalement -->
+  <div class="measure-clip" aria-hidden="true">
+    <div class="measure" bind:clientWidth={linksWidth}>
+      {#each [...PAGES, { href: '/contact', label: 'Contact' }] as p (p.href)}
+        <span>{p.label}</span>
+      {/each}
+    </div>
   </div>
 </header>
 
@@ -187,10 +190,19 @@ main {
   }
 
   /* Copie des liens servant uniquement à mesurer : même police et même écart que la nav */
+  .measure-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   .measure {
     position: absolute;
     top: 0;
     left: 0;
+    width: max-content;
     display: flex;
     gap: 1.5rem;
     white-space: nowrap;
@@ -241,6 +253,10 @@ main {
   .compact .main-nav {
     display: none;
     position: absolute;
+    /* Sans ça, un élément absolu placé en colonne 3 se positionne par rapport à cette
+       colonne (left: 0 = début de la colonne 3) et déborde à droite de l'écran.
+       "auto" le positionne par rapport au header entier, padding compris. */
+    grid-column: auto;
     top: 100%;
     left: 0;
     right: 0;
