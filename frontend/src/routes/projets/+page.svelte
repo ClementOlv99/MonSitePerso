@@ -63,9 +63,9 @@
 	flex-direction: column;
 	gap: 0.5rem;
 	padding: 1rem 1.25rem;
-	border: 2px solid #734F96;
+	border: 2px solid var(--accent);
 	border-radius: 8px;
-	background: #4B3B61;
+	background: var(--elements);
 	color: inherit;
 	text-decoration: none;
 	transition: border-color 0.15s, transform 0.15s;
@@ -79,14 +79,14 @@ h1 {
 }
 
 .card:hover {
-	border-color: white;
+	border-color: var(--text);
 	transform: translateY(-4px);
 }
 
 .card h2 {
 	margin: 0;
 	font-size: 1.1rem;
-	color: #8ab4f8;
+	color: var(--link);
 	overflow-wrap: anywhere;
 }
 
@@ -102,7 +102,7 @@ h3 {
 
 .description {
 	margin: 0;
-	color: #ccc;
+	color: var(--text-muted);
 	flex-grow: 1;
 }
 

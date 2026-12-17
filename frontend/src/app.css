@@ -1,6 +1,14 @@
+/* ---------- Palette du site : toujours passer par ces variables plutôt que des codes hex ---------- */
 :root {
-  --bg:#D6C2EB;
-  --elements:#4B3B61;
+  --bg: #3B3B3B;          /* fond de la page */
+  --elements: #4B3B61;    /* header, footer, cases, info-bulles */
+  --accent: #734F96;      /* bordures des cases */
+  --text: #ffffff;        /* texte et bordures claires */
+  --text-muted: #cccccc;  /* texte secondaire (descriptions) */
+  --link: #8ab4f8;        /* liens */
+  --link-hover: #D6C2EB;  /* liens survolés */
+  --gold: #e0a526;        /* boutons et repères du calendrier */
+  --border: #555555;      /* bordures discrètes */
 }
 
 /* width/height incluent padding et bordure : un bloc à width: 100% ne déborde plus */

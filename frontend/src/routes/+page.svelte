@@ -60,10 +60,10 @@
     }
 
     .box {
-        border:2px  solid  #ffffff;
+        border:2px  solid  var(--text);
         padding:3px;
         border-radius:10px;
-        background: #4B3B61 ;
+        background: var(--elements) ;
     }
 
 

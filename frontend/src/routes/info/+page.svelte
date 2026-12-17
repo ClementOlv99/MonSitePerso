@@ -291,13 +291,13 @@
     padding: 0 40px;
 }
 
-.multigrid .sbox { flex-grow: 2; }
+.multigrid .sbox { flex-grow: 2;}
 
     .box {
-        border:2px  solid  #ffffff;
+        border:2px  solid  var(--accent);
         padding:10px;
         border-radius:10px;
-        background: #4B3B61 ;
+        background: var(--elements) ;
         position:relative
         }
 
@@ -309,22 +309,22 @@
         width:auto;
         border-style: solid;
         border-width: 2px;
-        border-color: black;
+        border-color: var(--accent);
         border-radius: 15px;
         transition: transform 0.2s ease, border-color 0.5s ease;
     }
 
     .logo:hover {
         transform: translateY(-4px);
-        border-color:white;
+        border-color:var(--text);
         
     }
 
     .sbox {
-        border:2px  solid  #ffffff;
+        border:2px  solid  var(--accent);
         padding:10px;
         border-radius:10px;
-        background: #4B3B61 ;
+        background: var(--elements) ;
         position:relative
     }
 

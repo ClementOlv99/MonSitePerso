@@ -288,6 +288,7 @@
 				<div
 					class="race {categoryClass(p.race.category)} "
 					class:cancelled={isCancelled(p.race)}
+					class:cut-end={p.e > end}
 					style="grid-column: {col(p.s)} / {col(p.e) + 1}; grid-row: {p.lane + 1}"
                     onmouseenter={(e) => showTip(e,p.race)}
                     onmousemove={(e) => showTip(e,p.race)}
@@ -352,7 +353,7 @@
                 transparent 0 27px,
                 #ffffff12 27px 28px
         );
-        border: 1px solid #555;
+        border: 1px solid var(--border);
 }
 
 .day {
@@ -376,14 +377,19 @@
 	line-height: 24px;
 	white-space: nowrap;
 	overflow: hidden;
-    border-right: 3px solid #e0a526;
+    border-right: 3px solid var(--gold);
+}
+
+/* La fin de la course est après le dernier jour affiché : pas de barre de fin */
+.race.cut-end {
+	border-right: none;
 }
 
 .tooltip {
     position:fixed;
-    background:#4B3B61;
+    background:var(--elements);
     padding:4px 8px;
-    border : 1px solid #555;
+    border : 1px solid var(--border);
     border-radius: 5px;
     box-shadow: 0 4px 12px #0008;
     z-index: 100;
@@ -395,16 +401,16 @@
 	width: 2rem;
 	height: 2rem;
 	border-radius: 50%;
-	border: 1px solid #e0a526;
+	border: 1px solid var(--gold);
 	background: none;
-	color: #e0a526;
+	color: var(--gold);
 	font-size: 1.2rem;
 	line-height: 1;
 	cursor: pointer;
 }
 
 .arrow:hover {
-	background: #e0a52622;
+	background: color-mix(in srgb, var(--gold) 13%, transparent);
 }
 
 
@@ -513,7 +519,7 @@
 	padding: 0;
 	border: none;
 	background: none;
-	color: #e0a526;
+	color: var(--gold);
 	font-size: 1.3rem;
 	line-height: 1;
 	cursor: pointer;

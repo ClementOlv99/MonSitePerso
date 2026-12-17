@@ -384,10 +384,10 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
     }
 
     .box {
-        border:2px  solid  #734F96;
+        border:2px  solid  var(--accent);
         padding:10px;
         border-radius:10px;
-        background: #4B3B61 ;
+        background: var(--elements) ;
         position:relative;
         height: 100%;
         box-sizing: border-box;
@@ -405,7 +405,7 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
         border-radius:10px;
         border-style: solid;
         border-width: 2px;
-        border-color: #734F96;
+        border-color: var(--accent);
         transition: border-color 0.5s ease;
         max-width: 100%;
         object-fit: cover;
@@ -414,17 +414,17 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
     
     .box:hover {
         transform: translateY(-8px);
-        border-color: white ; 
+        border-color: var(--text) ; 
     }
 
     .box:hover .poster {
-    border-color:  white;
+    border-color:  var(--text);
     }
 
 
     .grid a {
     display: block;
-    color: #ffffff;
+    color: var(--text);
     text-decoration: none;
 }
 
@@ -448,7 +448,7 @@ import KSP from '#lib/assets/rjv/KSP.jpg';
 }
 
 .grid a:hover {
-    color: #ffffff;
+    color: var(--text);
 }
 
 /* ---------- Tablette : 2 colonnes, la case principale prend toute la largeur ---------- */
